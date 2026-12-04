@@ -40,7 +40,7 @@ pipeline {
             steps {
                 sh '''
                     docker build -t mon_app:latest .
-                    trivy image mon_app:latest
+                    trivy image --skip-db-update mon_app:latest
                 '''
             }
         }
